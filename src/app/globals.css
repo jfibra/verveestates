@@ -5,10 +5,10 @@
   --verve-surface: #f5f7fa;
   --verve-navy: #142546;
   --verve-orange: #ff9800;
-  --verve-ink: #1e2430;
-  --verve-muted: #5a6475;
-  --font-display: "Roboto Condensed", "Plus Jakarta Sans", sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --verve-ink: #181819;
+  --verve-muted: #66676f;
+  --font-display: "Barlow Semi Condensed", sans-serif;
+  --font-sans: "Barlow", sans-serif;
 }
 
 html {
@@ -17,11 +17,17 @@ html {
 
 body {
   background-color: var(--verve-bg);
-  color: var(--verve-ink);
+  color: var(--verve-muted);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3,
+h4,
 .font-editorial {
   font-family: var(--font-display);
 }
