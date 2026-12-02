@@ -49,17 +49,17 @@ export function PropertiesExplorer() {
 
   return (
     <div>
-      {/* Filter Bar */}
-      <div className="rounded-2xl border border-[#EAE5DC] bg-white p-5 shadow-xs">
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="relative lg:col-span-4">
-            <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5A5751]" />
+      {/* Corporate Filter Bar */}
+      <div className="rounded-sm border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="grid items-center gap-4 lg:grid-cols-12">
+          <div className="relative h-11 lg:col-span-4">
+            <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search location, title, region..."
-              className="h-11 w-full rounded-xl border border-[#EAE5DC] bg-[#FAF8F5] pr-4 pl-10 text-sm outline-none focus:border-[#B8965A]"
+              className="h-11 w-full rounded-xs border border-slate-200 bg-[#F5F7FA] pr-4 pl-10 text-sm text-[#142546] outline-none focus:border-[#FF9800] focus:bg-white"
             />
           </div>
 
@@ -69,10 +69,10 @@ export function PropertiesExplorer() {
                 key={t}
                 type="button"
                 onClick={() => setType(t)}
-                className={`rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+                className={`rounded-xs px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition ${
                   type === t
-                    ? "bg-[#141413] text-[#FAF8F5]"
-                    : "bg-[#FAF8F5] text-[#5A5751] hover:bg-[#EAE5DC]"
+                    ? "bg-[#142546] text-white"
+                    : "border border-slate-200 bg-[#F5F7FA] text-[#66676F] hover:border-[#FF9800] hover:text-[#142546]"
                 }`}
               >
                 {t}
@@ -84,7 +84,7 @@ export function PropertiesExplorer() {
             <select
               value={minBeds}
               onChange={(e) => setMinBeds(Number(e.target.value))}
-              className="h-11 flex-1 rounded-xl border border-[#EAE5DC] bg-[#FAF8F5] px-3 text-xs font-semibold outline-none"
+              className="h-11 flex-1 rounded-xs border border-slate-200 bg-[#F5F7FA] px-3 text-xs font-semibold text-[#142546] outline-none focus:border-[#FF9800]"
             >
               <option value={0}>Any Beds</option>
               <option value={3}>3+ Beds</option>
@@ -96,7 +96,7 @@ export function PropertiesExplorer() {
               onChange={(e) =>
                 setSort(e.target.value as "featured" | "price-desc" | "price-asc")
               }
-              className="h-11 flex-1 rounded-xl border border-[#EAE5DC] bg-[#FAF8F5] px-3 text-xs font-semibold outline-none"
+              className="h-11 flex-1 rounded-xs border border-slate-200 bg-[#F5F7FA] px-3 text-xs font-semibold text-[#142546] outline-none focus:border-[#FF9800]"
             >
               <option value="featured">Featured</option>
               <option value="price-desc">Price: High → Low</option>
@@ -105,22 +105,22 @@ export function PropertiesExplorer() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE5DC] pt-4 text-xs">
-          <span className="text-[#5A5751]">
-            Showing <strong className="text-[#141413]">{filtered.length}</strong> of{" "}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs">
+          <span className="text-[#66676F]">
+            Showing <strong className="text-[#142546]">{filtered.length}</strong> of{" "}
             {PROPERTIES.length} curated residences
           </span>
 
           <button
             type="button"
             onClick={() => setSavedOnly((s) => !s)}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xs px-4 py-1.5 font-bold uppercase tracking-wider transition ${
               savedOnly
-                ? "bg-[#B8965A] text-white"
-                : "border border-[#EAE5DC] bg-[#FAF8F5] text-[#141413] hover:border-[#B8965A]"
+                ? "bg-[#FF9800] text-[#142546]"
+                : "border border-slate-200 bg-[#F5F7FA] text-[#142546] hover:border-[#FF9800]"
             }`}
           >
-            <Heart className={`h-3.5 w-3.5 ${savedOnly ? "fill-white" : ""}`} />
+            <Heart className={`h-3.5 w-3.5 ${savedOnly ? "fill-[#142546]" : ""}`} />
             Saved ({favorites.length})
           </button>
         </div>
@@ -128,8 +128,8 @@ export function PropertiesExplorer() {
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-[#EAE5DC] bg-white p-12 text-center">
-          <p className="font-editorial text-2xl font-semibold text-[#141413]">
+        <div className="mt-10 rounded-sm border border-slate-200 bg-white p-12 text-center">
+          <p className="font-editorial text-2xl font-bold uppercase text-[#142546]">
             No residences match your current filters.
           </p>
           <button
@@ -140,13 +140,13 @@ export function PropertiesExplorer() {
               setMinBeds(0);
               setSavedOnly(false);
             }}
-            className="mt-5 rounded-full bg-[#141413] px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-white hover:bg-[#B8965A]"
+            className="mt-5 rounded-xs bg-[#142546] px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#FF9800] hover:text-[#142546]"
           >
             Reset Filters
           </button>
         </div>
       ) : (
-        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((property, idx) => (
             <PropertyCard key={property.id} property={property} index={idx} />
           ))}

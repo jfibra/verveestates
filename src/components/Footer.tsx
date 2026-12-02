@@ -1,62 +1,140 @@
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
+import { Phone, Mail, MapPin, CheckCircle2 } from "lucide-react";
 import { OFFICES } from "@/data/properties";
 
 export function Footer() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
   return (
     <footer className="bg-[#142546] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FF9800] font-editorial text-xl font-bold text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xs bg-[#FF9800] font-editorial text-xl font-bold text-[#142546]">
                 V
               </div>
               <div>
-                <span className="font-editorial block text-xl font-bold uppercase text-white">
+                <span className="font-editorial block text-xl font-bold uppercase tracking-wide text-white">
                   VERVE ESTATES
                 </span>
                 <span className="block text-xs font-semibold text-[#FF9800]">
-                  Your trusted real estate partner
+                  Your reliable real estate partner
                 </span>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">
               Architectural real estate brokerage representing coastal villas,
               skyline penthouses, and alpine estates across North America.
             </p>
-            <p className="mt-4 text-xs text-slate-400">
-              Recreated from The7 Elementor Corporate reference — fictional demo data.
-            </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <h4 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#FF9800]">
-              Navigation
+          {/* Contact Info Column */}
+          <div className="lg:col-span-3">
+            <h4 className="font-editorial text-base font-bold uppercase tracking-wider text-white">
+              Contact Info
+            </h4>
+            <div className="mt-4 space-y-3 text-sm">
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9800]" />
+                <div>
+                  <p className="font-semibold text-white">{OFFICES[0].phone}</p>
+                  <p className="text-xs text-slate-400">{OFFICES[1].phone}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9800]" />
+                <span>{OFFICES[0].email}</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9800]" />
+                <span>{OFFICES[0].address}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation Column */}
+          <div className="lg:col-span-3">
+            <h4 className="font-editorial text-base font-bold uppercase tracking-wider text-white">
+              Our Services
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><Link href="/properties" className="hover:text-white">Exclusive Listings</Link></li>
-              <li><Link href="/agents" className="hover:text-white">Senior Advisors</Link></li>
-              <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-              <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
+              <li>
+                <Link href="/properties" className="transition hover:text-[#FF9800]">
+                  Exclusive Listings
+                </Link>
+              </li>
+              <li>
+                <Link href="/agents" className="transition hover:text-[#FF9800]">
+                  Senior Brokerage Advisors
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="transition hover:text-[#FF9800]">
+                  Architectural Advisory
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="transition hover:text-[#FF9800]">
+                  Private Consultation
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3 lg:col-span-6">
-            {OFFICES.map((office) => (
-              <div key={office.city}>
-                <h4 className="font-editorial text-sm font-bold uppercase tracking-wider text-[#FF9800]">
-                  {office.city}
-                </h4>
-                <p className="mt-3 text-sm text-slate-300">{office.address}</p>
-                <p className="mt-2 text-sm font-semibold text-white">{office.phone}</p>
-                <p className="text-xs text-slate-400">{office.email}</p>
+          {/* Newsletter Column (Signature Seven Corporate Footer) */}
+          <div className="lg:col-span-3">
+            <h4 className="font-editorial text-base font-bold uppercase tracking-wider text-white">
+              Newsletter Signup
+            </h4>
+            {subscribed ? (
+              <div className="mt-4 flex items-center gap-2 rounded-xs bg-white/10 p-3 text-xs text-white">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF9800]" />
+                Subscribed to monthly market briefings.
               </div>
-            ))}
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (email.trim()) setSubscribed(true);
+                }}
+                className="mt-4 space-y-2.5"
+              >
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your Email"
+                  className="h-10 w-full rounded-xs bg-white px-3 text-sm text-[#142546] outline-none"
+                />
+                <button
+                  type="submit"
+                  className="h-10 w-full rounded-xs bg-[#FF9800] text-xs font-bold uppercase tracking-widest text-[#142546] transition hover:bg-[#e68900]"
+                >
+                  Sign Me Up
+                </button>
+              </form>
+            )}
+            <p className="mt-3 text-xs text-slate-400">
+              Sign up to our monthly market report for private listings and architectural insights.
+            </p>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-slate-400">
-          © 2026 Verve Estates (Demo Portfolio). All rights reserved.
+      <div className="border-t border-white/10 bg-[#0E1C36]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
+          <span>© 2026 Verve Estates (Portfolio Demo). All rights reserved.</span>
+          <div className="flex gap-5">
+            <Link href="/about" className="hover:text-white">About</Link>
+            <Link href="/contact" className="hover:text-white">Privacy &amp; Terms</Link>
+          </div>
         </div>
       </div>
     </footer>

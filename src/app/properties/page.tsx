@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { PropertiesExplorer } from "@/components/PropertiesExplorer";
 
@@ -8,31 +9,36 @@ export const metadata: Metadata = {
 
 export default function PropertiesPage() {
   return (
-    <div className="pt-28 pb-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B8965A]">
-            Curated Listings
-          </span>
-          <h1 className="mt-2 font-editorial text-4xl font-semibold text-[#141413] sm:text-5xl">
+    <div>
+      {/* Corporate Page Title Bar */}
+      <section className="bg-[#142546] py-14 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-xs font-semibold uppercase tracking-widest text-[#FF9800]">
+            <Link href="/" className="hover:underline">Home</Link> / Exclusive Listings
+          </div>
+          <h1 className="mt-2 font-editorial text-4xl font-bold uppercase sm:text-5xl">
             Exclusive Residences
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#5A5751]">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
             Filter by architectural style, bedroom count, or search by city.
             Save favorites to compare residences privately.
           </p>
         </div>
+      </section>
 
-        <Suspense
-          fallback={
-            <div className="rounded-2xl border border-[#EAE5DC] bg-white p-12 text-center text-sm text-[#5A5751]">
-              Loading residences...
-            </div>
-          }
-        >
-          <PropertiesExplorer />
-        </Suspense>
-      </div>
+      <section className="bg-[#F5F7FA] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Suspense
+            fallback={
+              <div className="rounded-sm border border-slate-200 bg-white p-12 text-center text-sm text-[#66676F]">
+                Loading residences...
+              </div>
+            }
+          >
+            <PropertiesExplorer />
+          </Suspense>
+        </div>
+      </section>
     </div>
   );
 }

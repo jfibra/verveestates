@@ -20,25 +20,25 @@ export function HeroSearch() {
   return (
     <form
       onSubmit={handleSearch}
-      className="mt-10 grid gap-3 rounded-2xl border border-white/20 bg-[#FAF8F5]/95 p-3 text-[#141413] shadow-2xl backdrop-blur-md sm:grid-cols-12"
+      className="mt-9 grid gap-3 rounded-sm border border-white/15 bg-white p-3 text-[#142546] shadow-2xl sm:grid-cols-12"
     >
       <div className="relative sm:col-span-6">
-        <Search className="absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#5A5751]" />
+        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by city, residence, or region (e.g. Malibu, Tribeca, Aspen)..."
-          className="h-12 w-full rounded-xl bg-white pr-4 pl-11 text-sm text-[#141413] outline-none ring-1 ring-[#EAE5DC] focus:ring-[#B8965A]"
+          className="h-12 w-full rounded-xs border border-slate-200 bg-[#F5F7FA] pr-4 pl-10 text-sm text-[#142546] outline-none focus:border-[#FF9800] focus:bg-white"
         />
       </div>
 
       <div className="relative sm:col-span-3">
-        <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#5A5751]" />
+        <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <select
           value={type}
           onChange={(e) => setType(e.target.value)}
-          className="h-12 w-full appearance-none rounded-xl bg-white pr-4 pl-11 text-sm font-medium text-[#141413] outline-none ring-1 ring-[#EAE5DC] focus:ring-[#B8965A]"
+          className="h-12 w-full appearance-none rounded-xs border border-slate-200 bg-[#F5F7FA] pr-4 pl-10 text-sm font-semibold text-[#142546] outline-none focus:border-[#FF9800] focus:bg-white"
         >
           <option value="All">All Residences</option>
           <option value="Coastal Villa">Coastal Villa</option>
@@ -51,7 +51,7 @@ export function HeroSearch() {
       <div className="sm:col-span-3">
         <button
           type="submit"
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#141413] text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF8F5] transition hover:bg-[#B8965A]"
+          className="flex h-12 w-full items-center justify-center rounded-xs bg-[#FF9800] text-xs font-bold uppercase tracking-widest text-[#142546] transition hover:bg-[#e68900]"
         >
           Explore Homes
         </button>

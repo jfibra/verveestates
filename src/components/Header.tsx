@@ -37,7 +37,7 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-xs">
+    <header className="relative z-50 w-full bg-white shadow-xs">
       {/* Tier 1: Navy Utility Bar (The7 Elementor Corporate) */}
       <div className="bg-[#142546] text-xs text-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
